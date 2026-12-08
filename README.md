@@ -1,6 +1,6 @@
 # Órbita – Guia do Sistema Solar
 
-Website desenvolvido para a disciplina **Introdução ao Desenvolvimento Web** (UNEMAT--2026.2), usando apenas HTML, CSS e JavaScript.
+Website desenvolvido para a disciplina **Introdução ao Desenvolvimento Web** (UNEMAT, 2026.2), usando apenas HTML, CSS e JavaScript.
 
 ## Sobre o projeto
 
