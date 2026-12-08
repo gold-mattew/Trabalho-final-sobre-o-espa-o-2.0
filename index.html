@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Órbita: um guia ilustrado do Sistema Solar com curiosidades sobre os planetas e uma calculadora de peso em outros mundos.">
+  <title>Órbita – Guia do Sistema Solar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO E NAVEGAÇÃO (Artur Becker ) ===== -->
+  <header class="topo">
+    <a class="marca" href="#inicio">
+      <span class="marca-icone" aria-hidden="true">&#9790;</span> Órbita
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#planetas">Planetas</a></li>
+        <li><a href="#calculadora">Calculadora</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== APRESENTAÇÃO DO TEMA (Artur Becker ) ===== -->
+    <section class="hero" id="inicio">
+      <h1>Órbita: seu guia do Sistema Solar</h1>
+      <p>
+        Conheça os oito planetas que giram ao redor do Sol, descubra curiosidades
+        de cada um e calcule quanto você pesaria em outros mundos.
+      </p>
+      <a class="botao" href="#planetas">Explorar os planetas</a>
+    </section>
+
+    <!-- ===== CONTEÚDO PRINCIPAL (Mateus Giovani : HTML dos cartões / Matheus Malaquias : CSS) ===== -->
+    <section class="secao" id="planetas">
+      <h2>Os planetas</h2>
+      <p class="intro">
+        Os planetas se dividem em três grupos: rochosos, gigantes gasosos e gigantes de gelo.
+        Use os filtros para ver cada grupo.
+      </p>
+
+      <!-- Funcionalidade JS extra: filtro de cartões -->
+      <div class="filtros" role="group" aria-label="Filtrar planetas por tipo">
+        <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-filtro="rochoso" aria-pressed="false">Rochosos</button>
+        <button type="button" class="filtro" data-filtro="gasoso" aria-pressed="false">Gasosos</button>
+        <button type="button" class="filtro" data-filtro="gelo" aria-pressed="false">De gelo</button>
+      </div>
+      <p class="contagem" id="contagem" aria-live="polite">Mostrando 8 de 8 planetas.</p>
+
+      <div class="grade-planetas" id="grade-planetas">
+
+        <article class="card" data-tipo="rochoso" data-rotulo="Rochoso">
+          <img src="img/mercurio.svg" alt="Ilustração de Mercúrio, um planeta pequeno e cinza cheio de crateras" width="160" height="160">
+          <h3>Mercúrio</h3>
+          <ul class="dados">
+            <li><strong>Distância do Sol:</strong> 57,9 milhões de km</li>
+            <li><strong>Gravidade:</strong> 0,38 g</li>
+          </ul>
+          <p>É o planeta mais próximo do Sol e dá a volta nele em apenas 88 dias terrestres.</p>
+        </article>
+
+        <article class="card" data-tipo="rochoso" data-rotulo="Rochoso">
+          <img src="img/venus.svg" alt="Ilustração de Vênus, um planeta amarelo-alaranjado coberto por nuvens espessas" width="160" height="160">
+          <h3>Vênus</h3>
+          <ul class="dados">
+            <li><strong>Distância do Sol:</strong> 108,2 milhões de km</li>
+            <li><strong>Gravidade:</strong> 0,91 g</li>
+          </ul>
+          <p>É o planeta mais quente do Sistema Solar, por causa do efeito estufa extremo da sua atmosfera.</p>
+        </article>
+
+        <article class="card" data-tipo="rochoso" data-rotulo="Rochoso">
+          <img src="img/terra.svg" alt="Ilustração da Terra, um planeta azul com continentes verdes" width="160" height="160">
+          <h3>Terra</h3>
+          <ul class="dados">
+            <li><strong>Distância do Sol:</strong> 149,6 milhões de km</li>
+            <li><strong>Gravidade:</strong> 1,00 g</li>
+          </ul>
+          <p>É o único planeta conhecido que abriga vida e tem água líquida na superfície.</p>
+        </article>
+
+        <article class="card" data-tipo="rochoso" data-rotulo="Rochoso">
+          <img src="img/marte.svg" alt="Ilustração de Marte, um planeta vermelho com uma calota polar branca" width="160" height="160">
+          <h3>Marte</h3>
+          <ul class="dados">
+            <li><strong>Distância do Sol:</strong> 227,9 milhões de km</li>
+            <li><strong>Gravidade:</strong> 0,38 g</li>
+          </ul>
+          <p>Abriga o Monte Olimpo, o maior vulcão conhecido do Sistema Solar.</p>
+        </article>
+
+        <article class="card" data-tipo="gasoso" data-rotulo="Gigante gasoso">
+          <img src="img/jupiter.svg" alt="Ilustração de Júpiter, um planeta gigante com faixas marrons e brancas" width="160" height="160">
+          <h3>Júpiter</h3>
+          <ul class="dados">
+            <li><strong>Distância do Sol:</strong> 778,5 milhões de km</li>
+            <li><strong>Gravidade:</strong> 2,53 g</li>
+          </ul>
+          <p>É o maior planeta do Sistema Solar, e a Grande Mancha Vermelha é uma tempestade que dura séculos.</p>
+        </article>
+
+        <article class="card" data-tipo="gasoso" data-rotulo="Gigante gasoso">
+          <img src="img/saturno.svg" alt="Ilustração de Saturno, um planeta dourado cercado por anéis" width="160" height="160">
+          <h3>Saturno</h3>
+          <ul class="dados">
+            <li><strong>Distância do Sol:</strong> 1.432 milhões de km</li>
+            <li><strong>Gravidade:</strong> 1,07 g</li>
+          </ul>
+          <p>Seus anéis são feitos de gelo e rocha, e o planeta é menos denso que a água.</p>
+        </article>
+
+        <article class="card" data-tipo="gelo" data-rotulo="Gigante de gelo">
+          <img src="img/urano.svg" alt="Ilustração de Urano, um planeta azul-esverdeado claro" width="160" height="160">
+          <h3>Urano</h3>
+          <ul class="dados">
+            <li><strong>Distância do Sol:</strong> 2.867 milhões de km</li>
+            <li><strong>Gravidade:</strong> 0,89 g</li>
+          </ul>
+          <p>Gira praticamente deitado de lado, com o eixo inclinado cerca de 98 graus.</p>
+        </article>
+
+        <article class="card" data-tipo="gelo" data-rotulo="Gigante de gelo">
+          <img src="img/netuno.svg" alt="Ilustração de Netuno, um planeta de azul intenso" width="160" height="160">
+          <h3>Netuno</h3>
+          <ul class="dados">
+            <li><strong>Distância do Sol:</strong> 4.515 milhões de km</li>
+            <li><strong>Gravidade:</strong> 1,14 g</li>
+          </ul>
+          <p>É o planeta mais distante do Sol e tem os ventos mais rápidos do Sistema Solar.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== ÁREA DE INTERAÇÃO: CALCULADORA DE PESO (Manuela Wentz ) ===== -->
+    <section class="secao secao-escura" id="calculadora">
+      <h2>Quanto você pesaria em outro planeta?</h2>
+      <p class="intro">
+        O seu peso muda conforme a gravidade do planeta. Informe seu peso e escolha o destino.
+      </p>
+
+      <form class="formulario" id="form-peso" novalidate>
+        <div class="campo">
+          <label for="peso">Seu peso na Terra (kg)</label>
+          <input type="text" id="peso" name="peso" inputmode="decimal" placeholder="Ex.: 70" autocomplete="off">
+        </div>
+
+        <div class="campo">
+          <label for="planeta">Planeta de destino</label>
+          <select id="planeta" name="planeta">
+            <option value="mercurio">Mercúrio</option>
+            <option value="venus">Vênus</option>
+            <option value="terra">Terra</option>
+            <option value="marte" selected>Marte</option>
+            <option value="jupiter">Júpiter</option>
+            <option value="saturno">Saturno</option>
+            <option value="urano">Urano</option>
+            <option value="netuno">Netuno</option>
+          </select>
+        </div>
+
+        <button type="submit" class="botao">Calcular</button>
+      </form>
+
+      <p class="resultado" id="resultado" aria-live="polite">
+        O resultado vai aparecer aqui.
+      </p>
+      <p class="nota">Valores aproximados, calculados pela gravidade relativa na superfície de cada planeta.</p>
+    </section>
+
+  </main>
+
+  <!-- ===== RODAPÉ (Artur Becker ) ===== -->
+  <footer class="rodape" id="contato">
+    <div class="rodape-bloco">
+      <h2>Órbita – Guia do Sistema Solar</h2>
+      <p>Projeto da disciplina Introdução ao Desenvolvimento Web – UNEMAT, 2026.2.</p>
+      <p>Contato: <a href="mailto:contato@orbita.example">contato@orbita.example</a></p>
+    </div>
+    <div class="rodape-bloco">
+      <h2>Créditos</h2>
+      <ul class="creditos">
+        <li>Integrante 1 – Artur Becker</li>
+        <li>Integrante 2 – Mateus Giovani</li>
+        <li>Integrante 3 – Matheus Malaquias</li>
+        <li>Integrante 4 – Manuela Wentz</li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

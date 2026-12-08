@@ -1,0 +1,460 @@
+/* =========================================================
+   Órbita – Guia do Sistema Solar
+   Folha de estilos principal
+   Sumário:
+   1. Variáveis e reset (box model)
+   2. Tipografia e elementos base
+   3. Cabeçalho e menu (Flexbox + position: sticky)
+   4. Hero e botões
+   5. Seções e filtros
+   6. Cartões dos planetas (Grid + ::before + seletor de atributo)
+   7. Calculadora (formulário)
+   8. Rodapé (Flexbox)
+   9. Estados :hover e :focus
+   10. Responsividade (media queries)
+   11. Impressão
+   ========================================================= */
+
+/* ---------- 1. Variáveis e reset ---------- */
+:root {
+  --fundo: #0b1026;
+  --fundo-2: #121a3a;
+  --card: #1a2350;
+  --texto: #eef1ff;
+  --texto-suave: #b9c1e6;
+  --destaque: #ffb703;
+  --destaque-2: #8ecae6;
+  --borda: #2c3a78;
+  --raio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* evita que o menu fixo cubra o título da seção */
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+/* ---------- 2. Tipografia e elementos base ---------- */
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.8rem; color: var(--destaque); }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--destaque-2); }
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 3. Cabeçalho e menu ---------- */
+.topo {
+  position: sticky;          /* o menu acompanha a rolagem */
+  top: 0;
+  z-index: 10;
+  display: flex;             /* Flexbox: marca à esquerda, menu à direita */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--fundo-2);
+  border-bottom: 2px solid var(--borda);
+}
+
+.marca {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--destaque);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Seletor de atributo: só links internos (começam com #) */
+nav a[href^="#"] {
+  display: block;
+  padding: 8px 14px;
+  color: var(--texto);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+/* ---------- 4. Hero e botões ---------- */
+.hero {
+  padding: 80px 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, #26327a 0%, var(--fundo) 70%);
+}
+
+.hero p {
+  max-width: 640px;
+  margin: 0 auto 1.5em;
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+}
+
+.botao {
+  display: inline-block;
+  padding: 12px 28px;
+  font: inherit;
+  font-weight: 700;
+  color: #1a1a1a;
+  background: var(--destaque);
+  border: 2px solid var(--destaque);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ---------- 5. Seções e filtros ---------- */
+.secao {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.secao-escura {
+  max-width: none;
+  background: var(--fundo-2);
+}
+
+/* centraliza o conteúdo da seção escura, que ocupa a largura toda */
+.secao-escura > * {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.intro {
+  color: var(--texto-suave);
+  max-width: 700px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+
+.filtro {
+  padding: 8px 18px;
+  font: inherit;
+  color: var(--texto);
+  background: transparent;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* botão do filtro ativo (estado vem do atributo aria-pressed) */
+.filtro[aria-pressed="true"] {
+  color: #1a1a1a;
+  background: var(--destaque-2);
+  border-color: var(--destaque-2);
+  font-weight: 700;
+}
+
+.contagem {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* ---------- 6. Cartões dos planetas ---------- */
+.grade-planetas {
+  display: grid;             /* CSS Grid: colunas se ajustam à largura */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.card {
+  position: relative;        /* referência para o selo posicionado */
+  padding: 24px 20px 20px;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.card[hidden] {
+  display: none;             /* garante que o filtro esconda o cartão */
+}
+
+.card img {
+  display: block;
+  margin: 8px auto 12px;
+}
+
+/* Combinador filho direto */
+.card > h3 {
+  color: var(--destaque);
+}
+
+.dados {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+/* Combinador de irmão adjacente: separa os itens da lista */
+.dados li + li {
+  margin-top: 4px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* Pseudoelemento ::before: selo sobre o cartão, com texto vindo do atributo data-rotulo */
+.card::before {
+  content: attr(data-rotulo);
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  background: var(--destaque);
+  border-radius: 999px;
+}
+
+/* Seletor de atributo: cor do selo conforme o tipo */
+.card[data-tipo="gasoso"]::before { background: #f4a261; }
+.card[data-tipo="gelo"]::before   { background: var(--destaque-2); }
+
+/* ---------- 7. Calculadora ---------- */
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  gap: 6px;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+}
+
+.resultado {
+  min-height: 3.2em;
+  padding: 16px;
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+  background: var(--card);
+  border-left: 5px solid var(--destaque);
+  border-radius: 8px;
+}
+
+/* classes aplicadas pelo JavaScript conforme o resultado */
+.resultado.erro {
+  border-left-color: #ff6b6b;
+  color: #ffb3b3;
+}
+
+.resultado.sucesso {
+  border-left-color: #6bcb77;
+}
+
+.nota {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- 8. Rodapé ---------- */
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 24px;
+  background: var(--fundo-2);
+  border-top: 2px solid var(--borda);
+}
+
+.rodape-bloco {
+  flex: 1 1 280px;
+}
+
+.rodape h2 {
+  font-size: 1.2rem;
+}
+
+.creditos {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* ---------- 9. Estados :hover e :focus ---------- */
+nav a[href^="#"]:hover {
+  background: var(--card);
+  color: var(--destaque);
+}
+
+.botao:hover {
+  background: #ffd166;
+  transform: translateY(-2px);
+}
+
+.filtro:hover {
+  border-color: var(--destaque-2);
+}
+
+.card:hover {
+  border-color: var(--destaque);
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+/* ---------- 10. Responsividade ---------- */
+
+/* Celular (até 600px) */
+@media (max-width: 600px) {
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 16px;
+  }
+
+  .menu {
+    gap: 4px;
+  }
+
+  nav a[href^="#"] {
+    padding: 6px 10px;
+    font-size: 0.95rem;
+  }
+
+  .hero { padding: 48px 16px; }
+  .secao { padding: 40px 16px; }
+
+  html { scroll-padding-top: 130px; }
+}
+
+/* Computador (a partir de 900px): quatro colunas fixas, dois planetas por linha em tablets */
+@media (min-width: 900px) {
+  .grade-planetas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- 11. Impressão ---------- */
+@media print {
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  /* oculta a navegação e os controles interativos */
+  .topo,
+  .filtros,
+  .hero .botao,
+  .formulario {
+    display: none;
+  }
+
+  h1, h2, h3 { color: #000; }
+
+  .hero {
+    padding: 0 0 16px;
+    background: none;
+  }
+
+  .secao,
+  .secao-escura {
+    padding: 16px 0;
+    background: none;
+  }
+
+  .card {
+    break-inside: avoid;
+    color: #000;
+    background: #fff;
+    border: 1px solid #000;
+  }
+
+  .dados,
+  .intro,
+  .contagem,
+  .hero p { color: #000; }
+
+  .card::before {
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+  }
+
+  .grade-planetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .resultado {
+    color: #000;
+    background: none;
+    border: 1px solid #000;
+  }
+
+  .rodape {
+    color: #000;
+    background: none;
+    border-top: 1px solid #000;
+  }
+
+  a { color: #000; }
+}
